@@ -1346,7 +1346,7 @@
       }
       
       const q=(byId('smartSearchInput').value||'').toLowerCase();if(q)data=data.filter(r=>[r.nama,r.kategori,r.juzu,r.ms,r.surah,Math.round(Number(r.peratus)||0),normalisasiUlasan(r.ulasan),r.guru].join(' ').toLowerCase().includes(q));data=sortPrestasiByUlasan(data);
-      data=data.slice(0,25);
+      const printRowCount=Math.max(23,data.length);
       const total=data.length;
       
       const analysisOrder=[
@@ -1360,7 +1360,7 @@
         {no:8,label:'TAHSIN'}
       ];
       
-      const rr=data.slice();while(rr.length<25)rr.push(null);
+      const rr=data.slice();while(rr.length<printRowCount)rr.push(null);
       const tr=rr.map((r,i)=>r?'<tr><td>'+(i+1)+'</td><td>'+escapeText(r.nama||'')+'</td><td>'+escapeText(r.kategori === "15" ? "15 Juzu'" : "30 Juzu'")+'</td><td>'+escapeText(getJuzu(r.ms, r.kategori) || r.juzu || '')+'</td><td>'+escapeText(r.ms||'')+'</td><td class="arabic">'+escapeText(surahArab(r.surah||getSurah(r.ms)||''))+'</td><td>'+escapeText(Math.round(Number(r.peratus)||0))+'</td><td>'+escapeText(normalisasiUlasan(r.ulasan)||'')+'</td><td>'+escapeText(r.guru||'')+'</td></tr>':'<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>').join('');
       
       const an=analysisOrder.map(item=>{
