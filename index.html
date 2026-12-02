@@ -189,7 +189,13 @@
     .hafazan-summary-title{display:block}
     .hafazan-summary-first,.hafazan-summary-separator,.hafazan-summary-second{display:inline-block}
     .hafazan-summary-separator{margin:0 12px}
-    @media(max-width:900px){.hafazan-summary{font-size:.75rem}.hafazan-summary-title{display:block}.hafazan-summary-first{white-space:nowrap}.hafazan-summary-separator{display:none}.hafazan-summary-second{display:block}}
+    @media(max-width:900px){
+      #umum .hafazan-summary{font-size:.75rem!important}
+      #umum .hafazan-summary-title{display:block!important}
+      #umum .hafazan-summary-first{display:block!important;white-space:nowrap!important}
+      #umum .hafazan-summary-separator{display:none!important}
+      #umum .hafazan-summary-second{display:block!important}
+    }
     @media print {
       body.print-senarai-mode #printSenaraiArea .sheet-print-table td:nth-child(6) {
         font-size: 9pt !important;
@@ -277,7 +283,7 @@
             <h3>Prestasi Hafazan</h3>
             <div id="generalClassButtons" class="btn-row"></div>
             <div id="selectedTeacherBox" class="selected-teacher-box"><b>Nama Guru Al-Quran</b><span id="selectedTeacherName">Semua Tingkatan</span></div>
-            <div class="hafazan-summary"><strong class="hafazan-summary-title">SUKATAN HAFAZAN :</strong><strong class="hafazan-summary-first">15 Juzu’ : 2 – 4 – 4 – 3 – 3</strong><strong class="hafazan-summary-separator">III</strong><strong class="hafazan-summary-second">30 Juzu’ : 6 – 7 – 6 – 7 – 4</strong></div>
+            <div class="hafazan-summary"><div class="hafazan-summary-title"><strong>SUKATAN HAFAZAN :</strong></div><strong class="hafazan-summary-first">15 Juzu’ : 2 – 4 – 4 – 3 – 3</strong><strong class="hafazan-summary-separator">III</strong><strong class="hafazan-summary-second">30 Juzu’ : 6 – 7 – 6 – 7 – 4</strong></div>
             <label>Carian Pintar</label>
             <input id="smartSearchInput" placeholder="Cari nama, juzu, muka surat, surah, peratus, ulasan atau guru" oninput="renderGeneral()">
             
