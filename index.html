@@ -185,6 +185,8 @@
     }
   </style>
   <style>
+    .hafazan-summary{margin:12px 0 8px;line-height:1.5;overflow-wrap:anywhere}
+    @media(max-width:900px){.hafazan-summary{font-size:.9rem}}
     @media print {
       body.print-senarai-mode #printSenaraiArea .sheet-print-table td:nth-child(6) {
         font-size: 9pt !important;
@@ -272,6 +274,7 @@
             <h3>Prestasi Hafazan</h3>
             <div id="generalClassButtons" class="btn-row"></div>
             <div id="selectedTeacherBox" class="selected-teacher-box"><b>Nama Guru Al-Quran</b><span id="selectedTeacherName">Semua Tingkatan</span></div>
+            <div class="hafazan-summary"><strong>SUKATAN HAFAZAN : &nbsp; 15 Juzu’ : 2 – 4 – 4 – 3 – 3 &nbsp;&nbsp; III &nbsp;&nbsp; 30 Juzu’ : 6 – 7 – 6 – 7 – 4</strong></div>
             <label>Carian Pintar</label>
             <input id="smartSearchInput" placeholder="Cari nama, juzu, muka surat, surah, peratus, ulasan atau guru" oninput="renderGeneral()">
             
@@ -397,7 +400,8 @@
           </div>
         </section>
         <section id="manual" class="page">
-          <div class="card"><div class="manual-tabs"><button type="button" class="manual-tab" onclick="showManualSection('manualKegunaan',this)">Kegunaan SisPAQ</button><button type="button" class="manual-tab secondary" onclick="showManualSection('manualSoalan',this)">Soalan Lazim</button><button type="button" class="manual-tab secondary" onclick="showManualSection('manualSistem',this)">Sistem SisPAQ</button></div>
+          <div class="card"><div class="manual-tabs"><button type="button" class="manual-tab secondary" onclick="showManualSection('manualSukatan',this)">Sukatan Hafazan</button><button type="button" class="manual-tab" onclick="showManualSection('manualKegunaan',this)">Kegunaan SisPAQ</button><button type="button" class="manual-tab secondary" onclick="showManualSection('manualSoalan',this)">Soalan Lazim</button><button type="button" class="manual-tab secondary" onclick="showManualSection('manualSistem',this)">Sistem SisPAQ</button></div>
+            <div id="manualSukatan" class="manual-box"><p><b>SUKATAN HAFAZAN :</b></p><p><b>Sukatan 15 Juzu’ :</b></p><p>T1- 2 Juzu’</p><p>T2- 4 Juzu’</p><p>T3- 4 Juzu’</p><p>T4- 3 Juzu’</p><p>T5- 3 Juzu’</p><p><b>Sukatan 30 Juzu’ :</b></p><p>T1- 6 Juzu’</p><p>T2- 7 Juzu’</p><p>T3- 6 Juzu’</p><p>T4- 7 Juzu’</p><p>T5- 4 Juzu’</p></div>
             <div id="manualKegunaan" class="manual-box active"><h3>Kegunaan SisPAQ</h3>
             <ol><li>Log masuk menggunakan alamat e-mel dan kata laluan yang telah didaftarkan. Akaun guru baharu perlu mendapat kelulusan pentadbir sebelum boleh digunakan.</li><li>Semak ringkasan prestasi pada halaman Utama.</li><li>Buka Borang Prestasi, pilih tingkatan, lengkapkan maklumat laporan dan tekan Simpan.</li><li>Buka Prestasi Hafazan dan pilih tingkatan untuk melihat rekod pelajar.</li><li>Tekan Tambah Rekod (Pelajar Baharu), kemudian masukkan nama pelajar, kategori sukatan, muka surat semasa, peratus bulanan dan nama guru. Guru mengisi peratus bulanan sendiri dan sistem akan menentukan ulasan secara automatik. Nilai 100% memerlukan pilihan status.</li><li>Gunakan Carian Pintar untuk mencari rekod berdasarkan nama, juzu’, muka surat, surah, peratus, ulasan atau guru.</li><li>Gunakan ikon Kemas Kini (Pelajar Lama), Pratonton atau Hapus untuk mengurus rekod.</li><li>Tekan Cetak Prestasi untuk mencetak laporan atau Muat Turun Excel untuk menyimpan data.</li></ol></div>
             <div id="manualSoalan" class="manual-box"><h3>Soalan Lazim</h3>
