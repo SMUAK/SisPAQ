@@ -1328,6 +1328,7 @@
     // MEMBAIKI FUNGSI CETAK AGAR MEMASTIKAN REKOD PELAJAR KELAS TETAP AMBIL JIKA PADANAN TEMPOH GAGAL
     window.cetakPrestasiBaru=async function(){
       const k=currentGeneralClass||'SEMUA',d=k==='SEMUA'?((window.borangInfoCache||{}).SEMUA||{}):await infoKelas(k),inst=institution();
+      const reportYear=String(d.tahun||((byId('tahun')&&byId('tahun').value)||new Date().getFullYear()));
       let data=[];
       if(k==='SEMUA'){
         for(const ck of classes){
@@ -1369,7 +1370,7 @@
       }).join('');
       
       const area=byId('printSenaraiArea');if(!area)return await systemAlert('Ruang cetakan tidak tersedia.');
-      area.innerHTML='<div class="sheet-report"><div class="sheet-print-title">'+escapeText((inst.nama||'').toUpperCase())+'</div><div class="sheet-print-address">'+escapeText(inst.alamat||'')+'</div><div class="sheet-print-contact">No Telefon : '+escapeText(inst.telefon||'-')+' , Email : '+escapeText(inst.email||'-')+'</div>'+metaHtml(k,d)+'<table class="sheet-print-table"><colgroup><col style="width:5%"><col style="width:23%"><col style="width:11%"><col style="width:8%"><col style="width:9%"><col style="width:11%"><col style="width:7%"><col style="width:10%"><col style="width:16%"></colgroup><thead><tr><th>Bil</th><th>Nama Pelajar</th><th>Kategori</th><th>Juzu’</th><th>Muka Surat</th><th>Surah</th><th>Peratus</th><th>Ulasan</th><th>Nama Guru</th></tr></thead><tbody>'+tr+'</tbody></table><div class="sheet-summary-title">ANALISA PRESTASI</div><table class="sheet-summary-table"><colgroup><col style="width:10%"><col style="width:45%"><col style="width:20%"><col style="width:25%"></colgroup><thead><tr><th>Bil</th><th>Perkara</th><th>Bilangan</th><th>Peratus (%)</th></tr></thead><tbody>'+an+'</tbody></table>'+signHtml(k)+'</div>';
+      area.innerHTML='<div class="sheet-report"><div class="sheet-print-title">'+escapeText((inst.nama||'').toUpperCase())+'</div><div class="sheet-print-address">'+escapeText(inst.alamat||'')+'</div><div class="sheet-print-contact">No Telefon : '+escapeText(inst.telefon||'-')+' , Email : '+escapeText(inst.email||'-')+'</div><div style="background:#111;color:#fff;text-align:center;font-weight:700;font-size:9pt;letter-spacing:.3px;padding:4px 6px;margin:2px 0 4px;print-color-adjust:exact;-webkit-print-color-adjust:exact">LAPORAN PRESTASI AL-QURAN '+escapeText(reportYear)+'</div>'+metaHtml(k,d)+'<table class="sheet-print-table"><colgroup><col style="width:5%"><col style="width:23%"><col style="width:11%"><col style="width:8%"><col style="width:9%"><col style="width:11%"><col style="width:7%"><col style="width:10%"><col style="width:16%"></colgroup><thead><tr><th>Bil</th><th>Nama Pelajar</th><th>Kategori</th><th>Juzu’</th><th>Muka Surat</th><th>Surah</th><th>Peratus</th><th>Ulasan</th><th>Nama Guru</th></tr></thead><tbody>'+tr+'</tbody></table><div class="sheet-summary-title">ANALISA PRESTASI</div><table class="sheet-summary-table"><colgroup><col style="width:10%"><col style="width:45%"><col style="width:20%"><col style="width:25%"></colgroup><thead><tr><th>Bil</th><th>Perkara</th><th>Bilangan</th><th>Peratus (%)</th></tr></thead><tbody>'+an+'</tbody></table>'+signHtml(k)+'</div>';
       
       document.body.classList.add('print-senarai-mode');
       const clean=()=>document.body.classList.remove('print-senarai-mode');
